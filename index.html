@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>لتدريب القيادة — الرئيسية</title>
+<style>
+body{margin:0;font-family:"Tajawal",Arial,sans-serif;background:#fff;color:#0f172a;line-height:1.6;}
+.container{max-width:1200px;margin:0 auto;padding:1.5rem;}
+.hero{padding:3rem 1rem;text-align:center;background:linear-gradient(180deg,#f9fafc,#fff);}
+.hero h1{font-size:2rem;color:#0a3d62;}
+.hero p{font-size:1.1rem;margin:.5rem auto 1rem;max-width:700px;}
+.btn{display:inline-block;margin:.5rem;padding:.7rem 1rem;border-radius:8px;text-decoration:none;font-weight:700;}
+.btn--primary{background:#6f351e;color:#fff;}
+.section{padding:3rem 1rem;}
+.section__title{font-size:1.5rem;color:#0a3d62;margin-bottom:1rem;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.card{border:1px solid #ddd;border-radius:12px;padding:1rem;box-shadow:0 3px 8px rgba(0,0,0,.05);}
+.card h3{margin-top:0;color:#2a9d8f;}
+.price{font-weight:800;color:#0a3d62;}
+@media(max-width:900px){.grid-3{grid-template-columns:1fr;}}
+.inject{min-height:60px;}
+
+/* ===== قسم الفيديو ===== */
+.video-section{
+  position:relative;
+  height:clamp(260px,50vw,500px);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  border-top:2px solid #0e2c86;border-bottom:2px solid #e6e8ee;
+}
+.video-section video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;
+  filter:saturate(110%) contrast(105%);
+  z-index:0;
+}
+.video-overlay{
+  position:relative;z-index:1;
+  background:rgba(0,0,0,.4);
+  padding:1.5rem 2rem;border-radius:16px;
+  color:#fff;text-align:center;
+  backdrop-filter:blur(4px);
+}
+.video-overlay h2{margin:0 0 .5rem;font-size:1.8rem;}
+.video-overlay p{margin:0;font-size:1rem;}
+</style>
+</head>
+<body>
+<div id="header-include" class="inject"></div>
+
+<main id="الرئيسية">
+  <section class="hero">
+    <h1>ابدأ رحلتك مع <u>لتدريب القيادة</u></h1>
+    <p>دورات عملية ونظرية لتأهيلك لاختبار رخصة القيادة في السعودية مع مدربين معتمدين.</p>
+    <a href="#الدورات" class="btn btn--primary">استكشف الدورات</a>
+    <a href="#احجز-الآن" class="btn" style="background:#10d93f;color:#000;">احجز الآن</a>
+  </section>
+
+  <!-- ✅ قسم الفيديو في منتصف الصفحة --> 
+  <section id="الدورات" class="section">
+    <div class="container">
+      <h2 class="section__title">الدورات</h2>
+      <div class="grid-3">
+        <div class="card"><h3>أساسيات القيادة مع الاستاذ فيصل حمود</h3><p>10 ساعات عملية + 4 نظرية</p><p class="price">899 ر.س</p></div>
+        <div class="card"><h3>مهارات المدينة مع الفلاح حاتم مسلط</h3><p>12 ساعة عملية + 4 محاكاة</p><p class="price">1,290 ر.س</p></div>
+        <div class="card"><h3>جاهزية الاختبار</h3><p>16 ساعة + اختبار تجريبي</p><p class="price">1,790 ر.س</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="المزايا" class="section" style="background:#f8fafc;">
+    <div class="container">
+      <h2 class="section__title">المزايا</h2>
+      <div class="grid-3">
+        <div class="card"><h3>منهج معتمد</h3><p>مطابق لمتطلبات الرخصة السعودية.</p></div>
+        <div class="card"><h3>محاكيات حديثة</h3><p>تجارب افتراضية قبل القيادة الفعلية.</p></div>
+        <div class="card"><h3>مرونة المواعيد</h3><p>جدولة تناسب وقتك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="الأسعار" class="section">
+    <div class="container">
+      <h2 class="section__title">خطط الأسعار</h2>
+      <div class="grid-3">
+        <div class="card"><h3>الباقة الأساسية</h3><p>699 ر.س</p></div>
+        <div class="card"><h3>الباقة المتقدمة</h3><p>1,190 ر.س</p></div>
+        <div class="card"><h3>باقة الاختبار</h3><p>1,990 ر.س</p></div>
+      </div>
+    </div>
+  </section>
+  
+    <div class="container">
+      <h2 class="section__title">جاهز تبدأ؟</h2>
+      <a href="#الرئيسية" class="btn btn--primary">العودة للأعلى</a>
+    </div>
+  </section>
+</main>
+
+<div id="footer-include" class="inject"></div>
+
+<script>
+// استدعاء الهيدر والفوتر
+(async()=>{
+  const inc=[
+    {el:"#header-include",file:"header.html"},
+    {el:"#footer-include",file:"footer.html"}
+  ];
+  for(const p of inc){
+    const target=document.querySelector(p.el);
+    try{
+      const res=await fetch(p.file);
+      target.innerHTML=await res.text();
+    }catch(e){
+      target.innerHTML="<p>تعذّر تحميل "+p.file+"</p>";
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<title>الشريط العلوي - لتدريب القيادة</title>
+<style>
+  /* ===== ألوان الهيدر (منسجمة مع الموقع) ===== */
+  :root{
+    --primary:#0a3d62;
+    --secondary:#2a9d8f;
+    --accent:#f4a261;
+    --text:#ffffff;
+  }
+
+  /* ===== التوب بار (صورة الأقماع داخل الشريط) ===== */
+  .topbar{
+    position:sticky; top:0; z-index:1000;
+    height:clamp(72px, 10vw, 96px);
+    color:var(--text);
+    background-image:url("orang.jpg"); /* ضع orang.jpg بجانب الملف */
+    background-size:cover; background-position:center; background-repeat:no-repeat;
+    box-shadow:0 6px 18px rgba(0,0,0,.15);
+  }
+  /* طبقة تدرّج لضمان وضوح النص فوق الصورة */
+  .topbar::after{
+    content:""; position:absolute; inset:0; z-index:0;
+    background:linear-gradient(90deg, rgba(10,61,98,.88), rgba(42,157,143,.88));
+  }
+  .topbar .container{
+    max-width:1200px; margin:0 auto; padding:.5rem 1rem;
+    display:flex; align-items:center; gap:1rem;
+    position:relative; z-index:1; /* فوق التدرّج */
+  }
+
+  /* البراند */
+  .brand{display:flex; align-items:center; gap:.6rem; color:#fff; text-decoration:none;}
+  .brand__logo{
+    width:40px; height:40px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center; font-weight:900;
+    background:#ffffff22; border:1px solid #ffffff44;
+  }
+  .brand__name{font-weight:900; letter-spacing:.3px;}
+
+  /* روابط */
+  nav{ margin-inline-start:auto; }
+  .nav__list{ list-style:none; margin:0; padding:0; display:flex; gap:.6rem; align-items:center; }
+  .nav__link{
+    color:#fff; text-decoration:none; font-weight:800;
+    padding:.5rem .75rem; border-radius:10px; border:1px solid transparent;
+    transition:background-color .12s ease, transform .12s ease;
+  }
+  .nav__link:hover{ background:#ffffff22; transform:translateY(-1px); }
+
+  /* أزرار */
+  .btn{ border:none; cursor:pointer; border-radius:12px; padding:.55rem .9rem; font-weight:900; }
+  .btn--primary{ background:#fff; color:var(--primary); }
+  .hamburger{ display:none; background:transparent; border:none; color:#fff; font-size:1.6rem; }
+
+  /* الجوال */
+  @media (max-width: 900px){
+    .nav__list{ display:none; }
+    .hamburger{ display:inline-block; margin-inline-start:auto; }
+  }
+
+  /* ===== درج الجوال + سِكريم ===== */
+  .scrim{
+    position:fixed; inset:0; background:rgba(0,0,0,.35);
+    opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:1090;
+  }
+  .scrim.show{ opacity:1; pointer-events:auto; }
+
+  .drawer{
+    position:fixed; inset:0 0 0 auto; width:min(82%,360px); z-index:1100;
+    background:#fff; color:#0f172a; box-shadow:-12px 0 28px rgba(0,0,0,.22);
+    transform:translateX(100%); transition:transform .22s ease;
+    padding:1rem; display:flex; flex-direction:column; gap:.6rem;
+  }
+  .drawer.open{ transform:translateX(0); }
+  .drawer__header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:.4rem; }
+  .drawer a{ text-decoration:none; color:#0f172a; padding:.7rem .9rem; border-radius:12px; }
+  .drawer a:hover{ background:#f5f7fb; }
+</style>
+</head>
+<body>
+
+<header role="banner" class="topbar">
+  <div class="container">
+    <a class="brand" href="#الرئيسية" aria-label="العودة للرئيسية">
+      <span class="brand__logo" aria-hidden="true">🚗</span>
+      <span class="brand__name">لتدريب القيادة</span>
+    </a>
+
+    <nav aria-label="التنقل الرئيسي">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#الرئيسية">الرئيسية</a></li>
+        <li><a class="nav__link" href="#الدورات">الدورات</a></li>
+        <li><a class="nav__link" href="#المزايا">المزايا</a></li>
+        <li><a class="nav__link" href="#الأسعار">الأسعار</a></li>
+        <li><a class="nav__link" href="#تواصل">تواصل</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary" href="#احجز-الآن">احجز الآن</a>
+    <button class="hamburger" id="openDrawer" aria-label="فتح القائمة">☰</button>
+  </div>
+</header>
+
+<!-- سِكريم + درج الجوال (يظهران فقط عند الجوال عبر الـCSS) -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__header">
+    <strong>القائمة</strong>
+    <button class="btn btn--primary" id="closeDrawer" aria-label="إغلاق">إغلاق</button>
+  </div>
+  <a href="#الرئيسية">الرئيسية</a>
+  <a href="#الدورات">الدورات</a>
+  <a href="#المزايا">المزايا</a>
+  <a href="#الأسعار">الأسعار</a>
+  <a href="#تواصل">تواصل</a>
+  <a class="btn btn--primary" href="#احجز-الآن" style="text-align:center;margin-top:.4rem;">احجز الآن</a>
+</aside>
+
+<script>
+/* تحكم درج الجوال + سكرول سلس */
+(function(){
+  const drawer = document.getElementById('drawer');
+  const scrim  = document.getElementById('scrim');
+  const openBtn = document.getElementById('openDrawer');
+  const closeBtn= document.getElementById('closeDrawer');
+
+  function openDrawer(){
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');
+    scrim.hidden = false; scrim.classList.add('show');
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');
+    scrim.classList.remove('show');
+    setTimeout(()=>{ scrim.hidden = true; }, 200);
+  }
+  openBtn?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  scrim?.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeDrawer(); });
+
+  // سكرول سلس لروابط # داخل الهيدر/الدرج
+  document.querySelectorAll('header a[href^="#"], .drawer a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      const id = a.getAttribute('href');
+      if(id && id.startsWith('#')){
+        const el = document.querySelector(id);
+        if(el){ e.preventDefault(); closeDrawer(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
